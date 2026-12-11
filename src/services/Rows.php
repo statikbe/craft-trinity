@@ -444,6 +444,15 @@ class Rows extends Component
         } else {
             $query = (clone $value)->status(null);
             if ($this->oneSite($row)) {
+                // The eager load takes this query's criteria for every row. A Matrix query sets its owner when it runs
+                // (before prepare, once): after the row's query ran (e.g. the cards of its column field in the control
+                // panel, or a template), it holds ownerId = this row, and every other row would get no cells. The eager
+                // load matches the cells to their rows itself, so the owner goes, but only when Craft will eager-load
+                // (ElementQuery::eagerLoad(): a source element in a result of 2 or more). Otherwise the query runs as it
+                // is, and that ownerId is the only thing that keeps it to this row's cells.
+                if (isset($query->eagerLoadHandle) && $query->eagerLoadSourceElement === $row && count($row->elementQueryResult ?? []) > 1) {
+                    $query->ownerId = null;
+                }
                 $query->eagerly('trinity:allCells');
             }
             $cells = $query->all();

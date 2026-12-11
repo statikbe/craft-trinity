@@ -1,5 +1,10 @@
 # Release Notes for Trinity
 
+## 1.5.3 - 2026-12-11
+
+### Fixed
+- Row and column conditions ("Row cells", the column's position) saw no columns on every row but the first, once the first row's columns had been fetched on their own: in the control panel when its column field is in cards view, or by a template. A field with "Row cells is one of …" only showed on the first row, one with "is not one of …" on every row
+
 ## 1.5.2 - 2026-11-26
 
 ### Fixed
